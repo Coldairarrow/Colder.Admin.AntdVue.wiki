@@ -134,7 +134,7 @@ SDK：安装.NET Core SKD 3.0 及以上
 
 ## 运行
 
-后端：打开解决方案=>还原nuget包=>配置数据库=>运行（05.Coldairarrow.Web设为启动项目）  
+后端：打开解决方案=>还原nuget包=>配置数据库=>运行（05.Coldairarrow.Api设为启动项目）  
 后台成功运行后会自动打开swagger
 ![MGHcTO.png](https://s2.ax1x.com/2019/11/13/MGHcTO.png)
 前端：  确保已安装**nodejs**和**yarn**  
