@@ -512,7 +512,7 @@ Github欢迎星星:<https://github.com/Coldairarrow>
 
 博客园欢迎点赞：<https://www.cnblogs.com/coldairarrow/>
 
-QQ群2:579202910  
+QQ群3:940069478  
 个人QQ:862520575（**欢迎技术支持及商务合作，提供.NET Core + Linux + Nginx+ jenkins + git整套持续集成快速开发平台**）    
 
 本人将会对这个快速开发框架不断完善与维护，希望能够帮助到各位
