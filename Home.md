@@ -1,34 +1,33 @@
-# .NET Core前后端分离快速开发框架(Core.3.0+AntdVue)
+<center> <font  size=5 > .NET Core前后端分离快速开发框架(Core.3.1+AntdVue)</font></center>
 
-# 目录
-- [引言](#引言)
-- [简介](#简介)
-- [环境搭建](#环境搭建)
-	- [开发环境要求](#开发环境要求)
-	- [基础数据库构建](#基础数据库构建)
-	- [数据库设计规范](#数据库设计规范)
-	- [运行](#运行)
-- [使用教程](#使用教程)
-	- [全局配置](#全局配置)
-	- [快速开发](#快速开发)
-	- [管理员登录](#管理员登录)
-	- [系统用户管理](#系统用户管理)
-	- [系统角色管理](#系统角色管理)
-	- [权限管理](#权限管理)
-	- [接口秘钥管理](#接口秘钥管理)
-	- [系统日志](#系统日志)
-	- [单库事务](#单库事务)
-	- [跨库事务](#跨库事务)
-	- [读写分离分库分表](#读写分离分库分表)
-- [常见疑问](#常见疑问)
-	- [如何进行联表查询](#如何进行联表查询)
-	- [如何切换数据库类型](#如何切换数据库类型)
-	- [如何使用多个数据库](#如何使用多个数据库)
-
+- [引言](#%e5%bc%95%e8%a8%80)
+- [简介](#%e7%ae%80%e4%bb%8b)
+- [环境搭建](#%e7%8e%af%e5%a2%83%e6%90%ad%e5%bb%ba)
+  - [开发环境要求：](#%e5%bc%80%e5%8f%91%e7%8e%af%e5%a2%83%e8%a6%81%e6%b1%82)
+  - [基础数据库构建：](#%e5%9f%ba%e7%a1%80%e6%95%b0%e6%8d%ae%e5%ba%93%e6%9e%84%e5%bb%ba)
+  - [数据库设计规范](#%e6%95%b0%e6%8d%ae%e5%ba%93%e8%ae%be%e8%ae%a1%e8%a7%84%e8%8c%83)
+  - [运行](#%e8%bf%90%e8%a1%8c)
+- [使用教程](#%e4%bd%bf%e7%94%a8%e6%95%99%e7%a8%8b)
+  - [系统配置](#%e7%b3%bb%e7%bb%9f%e9%85%8d%e7%bd%ae)
+  - [快速开发](#%e5%bf%ab%e9%80%9f%e5%bc%80%e5%8f%91)
+  - [管理员登录](#%e7%ae%a1%e7%90%86%e5%91%98%e7%99%bb%e5%bd%95)
+  - [系统用户管理](#%e7%b3%bb%e7%bb%9f%e7%94%a8%e6%88%b7%e7%ae%a1%e7%90%86)
+  - [系统角色管理](#%e7%b3%bb%e7%bb%9f%e8%a7%92%e8%89%b2%e7%ae%a1%e7%90%86)
+  - [权限管理](#%e6%9d%83%e9%99%90%e7%ae%a1%e7%90%86)
+  - [接口秘钥管理](#%e6%8e%a5%e5%8f%a3%e7%a7%98%e9%92%a5%e7%ae%a1%e7%90%86)
+  - [系统日志](#%e7%b3%bb%e7%bb%9f%e6%97%a5%e5%bf%97)
+  - [操作日志](#%e6%93%8d%e4%bd%9c%e6%97%a5%e5%bf%97)
+  - [事务使用](#%e4%ba%8b%e5%8a%a1%e4%bd%bf%e7%94%a8)
+  - [读写分离分库分表](#%e8%af%bb%e5%86%99%e5%88%86%e7%a6%bb%e5%88%86%e5%ba%93%e5%88%86%e8%a1%a8)
+- [常见疑问](#%e5%b8%b8%e8%a7%81%e7%96%91%e9%97%ae)
+  - [如何进行联表查询](#%e5%a6%82%e4%bd%95%e8%bf%9b%e8%a1%8c%e8%81%94%e8%a1%a8%e6%9f%a5%e8%af%a2)
+  - [如何切换数据库类型](#%e5%a6%82%e4%bd%95%e5%88%87%e6%8d%a2%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b1%bb%e5%9e%8b)
+  - [如何使用多个数据库](#%e5%a6%82%e4%bd%95%e4%bd%bf%e7%94%a8%e5%a4%9a%e4%b8%aa%e6%95%b0%e6%8d%ae%e5%ba%93)
+- [结语](#%e7%bb%93%e8%af%ad)
 # 引言
 时间真快，转眼今年又要过去了。回想今年，依次开源发布了**Colder.Fx.Net.AdminLTE(254Star)**、**Colder.Fx.Core.AdminLTE(335Star)**、**DotNettySocket(82Star)**、**IdHelper(47Star)**，这些框架及组件都是本着以实际出发，实事求是的态度，力求提高开发效率（我自己都是第一个使用者），目前来看反响不错。但是随着前端和后端技术的不断变革，尤其是前端，目前大环境已经是前后端完全分离为主的开发模式，在这样的大环境和必然趋势之下，传统的MVC就显得有些落伍了。在这样的背景下，一款前后端分离的.NET开发框架就显得尤为必要，由此便定了框架的升级目标：**前后端分离**。  
 
-首先后端技术的选择，从目前的数据来看，.NET Core的发展远远快于.NET Framework，最简单的分析就是Colder.Fx.Core.AdminLTE发布比Colder.Fx.Net.AdminLTE晚，但是星星却后来居上而且比前者多30%，并且这个差距在不断扩大，由点及面的分析可以看出我们广大.NET开发人员学习的热情和积极向上的态度，并不是某些人所认为的那么不堪（**走自己的路，让别人说去吧**）。大环境上微软积极拥抱开源，大力发展.NET Core， 可以说前途一片光明。因此后端决定采用 **.NET Core3.0** ，不再浪费精力去支持.NET Framework。  
+首先后端技术的选择，从目前的数据来看，.NET Core的发展远远快于.NET Framework，最简单的分析就是Colder.Fx.Core.AdminLTE发布比Colder.Fx.Net.AdminLTE晚，但是星星却后来居上而且比前者多30%，并且这个差距在不断扩大，由点及面的分析可以看出我们广大.NET开发人员学习的热情和积极向上的态度，并不是某些人所认为的那么不堪（**走自己的路，让别人说去吧**）。大环境上微软积极拥抱开源，大力发展.NET Core， 可以说前途一片光明。因此后端决定采用 **.NET Core3.1** ，不再浪费精力去支持.NET Framework。  
 
 然后是前端技术选择，首选是三大js框架选择，也是从实际出发，Vue相对其它而言更加容易上手，并且功能也毫不逊色，深得各种大小公司喜欢，如果偏要说缺点的话，那就是对TS支持不行，但是即将发布Vue3.0肯定会改变这一缺陷。选择了Vue之后，然后就是UI框架的选择了，这里的选择更多了，我选择了Ant Design Vue，理由便是简洁方便，十分符合我的设计理念。  
 
@@ -43,12 +42,12 @@
 由于服务器是阿里云的86服务器，带宽1M小水管，因此将前端部署到码云上了，在此多谢**码云**，后端部署在阿里云86服务器CentOS7上。整个技术栈使用**.NET Core + PostggreSQL+ Ant Design Vue + CentOS7+Nginx+Dokcer+jenkins**，囊括了从快速开发到自动化部署一条龙，开源免费并具有高性能、高移植性、高拓展性（**小公司创业选型+个人接单利器**）
 
 # 简介
-本框架为.NET Core3.0+Ant Design Vue版
+本框架为.NET Core3.1+Ant Design Vue版
 
 本框架旨在极大的提高开发效率
 
 使用技术栈：
-后端：采用.NET Core平台，ASP.NET Core3.0，C#语言（使用反射等高级技术），Entity FrameworkCore（数据库ORM框架）。
+后端：采用.NET Core平台，ASP.NET Core3.1，C#语言（使用反射等高级技术），Entity FrameworkCore（数据库ORM框架）。
 使用数据仓储模式，抽象化数据库操作(CRUD等)、支持事务处理以及分布式事务处理（跨库）
 支持数据库读写分离、分库分表及事务(仅支持单表操作,不支持多表) 全面采用Autofac作为IOC容器,面向接口编程,全面解耦
 集成多种工具类库以及操作拓展
@@ -67,36 +66,36 @@
 
 框架主要功能及特色如下  
 
-| **功能** | **详细描述** |
-| - | - |
-| 用户登录| 用户登录、密码修改 |
-| 系统用户管理 | 系统用户管理  |
-| 角1色管理 | 角色管理   |
-| 部门管理 | 部门管理、天然多级 |
-| 权限管理 | 使用RBAC权限体系，基于角色的权限管理，支持菜单权限、操作权限（按钮权限）、接口权限、数据权限 | 
-| 系统日志 | 支持多彩控制台、文件、数据库和ElasticSearch记录日志，框架全局异常自动捕捉，多级别记录 |
-| **快速开发** | **通过数据库直接生成实体层、业务逻辑层、控制器层以及前端页面Vue代码，无需编码即可实现CURD** |
-| 数据库操作封装 | 使用基于EF的仓储模式、封装常用的CURD，支持单库事物和分布式事物|
-| 多数据库支持| 使用基于EF的仓储模式，支持各大主流关系型数据库（SQLServer、MySQL、PostgreSQL和Oracle）|
-| 超强移植性| 使用抽象工厂封装数据库操作层，切换数据库**0**代码修改 |
-| 支持**软删除**| 一键切换删除模式，支持物理删除和软删除，对业务操作透明 |
-| 缓存支持 | 支持系统自带缓存和Redis缓存、封装操作接口、简单易用 |
-| 前后端完全分离 | 前端使用Vue2.x全家桶+Ant Design Vue，界面简洁美观，组件化开发 |
-| 集成JWT验证 | 框架使用JWT作为身份验证，摆脱Cookie苦海，分布式拓展毫无压力 |
-| 集成对外接口签名算法 | 框架对外接口可以开启超强严格签名校验（防抵赖、防伪造、防重复调用）,保障系统安全性 |
-| 页面响应式 | 前端为单页应用，无iframe，各大主流浏览器支持友好 |
-| 拓展 | 其它各种帮助类库及插件 |
+| **功能**             | **详细描述**                                                                                 |
+| -------------------- | -------------------------------------------------------------------------------------------- |
+| 用户登录             | 用户登录、密码修改                                                                           |
+| 系统用户管理         | 系统用户管理                                                                                 |
+| 角1色管理            | 角色管理                                                                                     |
+| 部门管理             | 部门管理、天然多级                                                                           |
+| 权限管理             | 使用RBAC权限体系，基于角色的权限管理，支持菜单权限、操作权限（按钮权限）、接口权限、数据权限 |
+| 系统日志             | 支持多彩控制台、文件、数据库和ElasticSearch记录日志，框架全局异常自动捕捉，多级别记录        |
+| **快速开发**         | **通过数据库直接生成实体层、业务逻辑层、控制器层以及前端页面Vue代码，无需编码即可实现CURD**  |
+| 数据库操作封装       | 使用基于EF的仓储模式、封装常用的CURD，支持单库事物和分布式事物                               |
+| 多数据库支持         | 使用基于EF的仓储模式，支持各大主流关系型数据库（SQLServer、MySQL、PostgreSQL和Oracle）       |
+| 超强移植性           | 使用抽象工厂封装数据库操作层，切换数据库**0**代码修改                                        |
+| 支持**软删除**       | 一键切换删除模式，支持物理删除和软删除，对业务操作透明                                       |
+| 缓存支持             | 支持系统自带缓存和Redis缓存、封装操作接口、简单易用                                          |
+| 前后端完全分离       | 前端使用Vue2.x全家桶+Ant Design Vue，界面简洁美观，组件化开发                                |
+| 集成JWT验证          | 框架使用JWT作为身份验证，摆脱Cookie苦海，分布式拓展毫无压力                                  |
+| 集成对外接口签名算法 | 框架对外接口可以开启超强严格签名校验（防抵赖、防伪造、防重复调用）,保障系统安全性            |
+| 页面响应式           | 前端为单页应用，无iframe，各大主流浏览器支持友好                                             |
+| 拓展                 | 其它各种帮助类库及插件                                                                       |
 
 其相关版本请看下表：
 
-| **.NET版本** | **前端UI** | **地址** |
-|-|-|-|
-| Core3.0 | Ant Design Vue | <https://github.com/Coldairarrow/Colder.Admin.AntdVue> |
-| Core2.2 | AdminLTE | <https://github.com/Coldairarrow/Colder.Fx.Core.AdminLTE> |
-| .NET4.72 | AdminLTE | <https://github.com/Coldairarrow/Colder.Fx.Net.AdminLTE> |
-| .NET4.52 |Easyui| <https://github.com/Coldairarrow/Coldairarrow.Fx.Net.Easyui.GitHub>|
-| Core2.1 | Easyui|<https://github.com/Coldairarrow/Coldairarrow.Fx.Core.Easyui.GitHub>|
-| .NET4.0 | Easyui|<https://github.com/Coldairarrow/Coldairarrow.Fx.Net40.Easyui.GitHub>|
+| **.NET版本** | **前端UI**     | **地址**                                                              |
+| ------------ | -------------- | --------------------------------------------------------------------- |
+| Core3.1      | Ant Design Vue | <https://github.com/Coldairarrow/Colder.Admin.AntdVue>                |
+| Core2.2      | AdminLTE       | <https://github.com/Coldairarrow/Colder.Fx.Core.AdminLTE>             |
+| .NET4.72     | AdminLTE       | <https://github.com/Coldairarrow/Colder.Fx.Net.AdminLTE>              |
+| .NET4.52     | Easyui         | <https://github.com/Coldairarrow/Coldairarrow.Fx.Net.Easyui.GitHub>   |
+| Core2.1      | Easyui         | <https://github.com/Coldairarrow/Coldairarrow.Fx.Core.Easyui.GitHub>  |
+| .NET4.0      | Easyui         | <https://github.com/Coldairarrow/Coldairarrow.Fx.Net40.Easyui.GitHub> |
 
 后台效果展示如下：
 ![MG22Bd.png](https://s2.ax1x.com/2019/11/13/MG22Bd.png)
@@ -123,7 +122,7 @@ SDK：安装.NET Core SKD 3.0 及以上
 ![MGTuB8.png](https://s2.ax1x.com/2019/11/13/MGTuB8.png)
 
 如下图所示依次展开05.Coldairarrow.Api/appsettings.json，配置数据库连接字符串，name不用修改，connectionString改为上述创建的数据库（若不清楚数据库连接字符串请自行百度搜索教程）
-![](https://s2.ax1x.com/2019/06/22/Z9fYjI.png)
+![JKgHRf.png](https://s1.ax1x.com/2020/04/19/JKgHRf.png)
 
 ## 数据库设计规范
 
@@ -149,9 +148,9 @@ SDK：安装.NET Core SKD 3.0 及以上
 
 # 使用教程
 
-## 全局配置
+## 系统配置
 
-在01.Coldairarrow.Util中的GlobalSwitch类中，设置了各个参数，其中**RunModel**与**DatabaseType**需要重点关注一下，其它参数请看注释。
+在**05.Coldairarrow.Api/appsettings.json**中配置了系统的必要参数，其中包括数据库类型、连接字符串、日志配置等，具体配置参考注释
 
 ## 快速开发
 
@@ -184,8 +183,7 @@ SDK：安装.NET Core SKD 3.0 及以上
 默认生成后的文件会被自动包括到解决方案中，若没有则需要点击显示所有文件按钮，即可看到生成后的新文件
 
 生成的实体层、业务逻辑层、控制器层代码：
-![MYiWJs.png](https://s2.ax1x.com/2019/11/13/MYiWJs.png)
-![MYFAfA.png](https://s2.ax1x.com/2019/11/13/MYFAfA.png)
+![JKRu7j.png](https://s1.ax1x.com/2020/04/19/JKRu7j.png)
 前端生成的代码：
 ![MYiXWR.png](https://s2.ax1x.com/2019/11/13/MYiXWR.png)
 
@@ -263,194 +261,19 @@ SDK：安装.NET Core SKD 3.0 及以上
 
 菜单：系统=>系统日志
 
-## 单库事务
-使用方式如下:
-```c#
-BaseBusiness<Base_UnitTest> _baseBus  = new BaseBusiness<Base_UnitTest>();
-/*RunTransaction传入执行具体数据库操作的Action,操作中若出现异常会自动回滚事务,业务只需根据返回的transActionRes进行处理,返回类型为元组(bool Success, Exception ex),Success表示事务是否成功,ex为事务失败异常信息*/
-var transActionRes = _baseBus.RunTransaction(() =>
-{
-    var newData = _newData.DeepClone();
-    newData.Id = Guid.NewGuid().ToString();
-    newData.UserId = IdHelper.GetId();
-    newData.UserName = IdHelper.GetId();
-    _baseBus.Insert(_newData);
-    _baseBus.Insert(newData);
-});
-```
-## 跨库事务
-使用方式如下:
-```c#
-//第一个数据库
-IRepository _bus1 = DbFactory.GetRepository();
-//另一个数据库
-IRepository _bus2 = DbFactory.GetRepository("BaseDb_Test");
-_bus1.DeleteAll<Base_UnitTest>();
-_bus2.DeleteAll<Base_UnitTest>();
-Base_UnitTest data1 = new Base_UnitTest
-{
-    Id = Guid.NewGuid().ToString(),
-    UserId = "1",
-    UserName = Guid.NewGuid().ToString()
-};
-Base_UnitTest data2 = new Base_UnitTest
-{
-    Id = data1.Id,
-    UserId = "1",
-    UserName = Guid.NewGuid().ToString()
-};
-Base_UnitTest data3 = new Base_UnitTest
-{
-    Id = Guid.NewGuid().ToString(),
-    UserId = "2",
-    UserName = Guid.NewGuid().ToString()
-};
+## 操作日志
 
-new Action(() =>
-{
-	//创建并执行事务，使用方式与单库一致
-    var succcess = DistributedTransactionFactory.GetDistributedTransaction(_bus1, _bus2)
-        .RunTransaction(() =>
-        {
-            _bus1.ExecuteSql("insert into Base_UnitTest(Id) values('10') ");
-            _bus1.Insert(data1);
-            _bus1.Insert(data2);
-            _bus2.Insert(data1);
-            _bus2.Insert(data3);
-        });
-    Assert.AreEqual(succcess.Success, false);
-    Assert.AreEqual(_bus1.GetIQueryable<Base_UnitTest>().Count(), 0);
-    Assert.AreEqual(_bus2.GetIQueryable<Base_UnitTest>().Count(), 0);
-})();
+菜单：系统=>操作日志
 
-```
+## 事务使用
+
+系统采用AOP管理事务，使用十分简单，只需要在需要事务包裹的方法中添加**Transactional**特性,无需任何其他处理，系统会自动捕捉异常并回滚，而且支持多库事务(即使用多个不同的IRepository也会在同一个事务中处理)
+![JKWm26.png](https://s1.ax1x.com/2020/04/19/JKWm26.png)
 
 ## 读写分离分库分表
 
-本框架支持数据库**读写分离分库分表**（即**Sharding**），并且支持主流关系型数据库（SQLServer、Oracle、MySQL、PostgreSQL）,理论上只要EF支持那么本框架支持。
-由于技术原因以及结合实际情况，目前本框架仅支持单表的Sharding，即支持单表的CRUD、分页、统计（数量、最大值、最小值、平均值），支持跨库（表分散在不同的数据库中，不同类型数据库也支持）。具体如何使用如下：
+系统采用**EFCore.Sharding**组件,具体使用方式请移步[EFCore.Sharding](https://github.com/Coldairarrow/EFCore.Sharding)
 
-- Sharding配置
-首先、要进行分库分表操作，那么必要的配置必不可少。配置代码如下：
-```c#
-ShardingConfigBootstrapper.Bootstrap()
-    //添加数据源
-    .AddDataSource("BaseDb", DatabaseType.SqlServer, dbBuilder =>
-    {
-        //添加物理数据库
-        dbBuilder.AddPhsicDb("BaseDb", ReadWriteType.ReadAndWrite);
-    })
-    //添加抽象数据库
-    .AddAbsDb("BaseDb", absTableBuilder =>
-    {
-        //添加抽象数据表
-        absTableBuilder.AddAbsTable("Base_UnitTest", tableBuilder =>
-        {
-            //添加物理数据表
-            tableBuilder.AddPhsicTable("Base_UnitTest_0", "BaseDb");
-            tableBuilder.AddPhsicTable("Base_UnitTest_1", "BaseDb");
-            tableBuilder.AddPhsicTable("Base_UnitTest_2", "BaseDb");
-        }, new ModShardingRule("Base_UnitTest", "Id", 3));
-    });
-```
-上述代码中完成了Sharding的配置：
-ShardingConfigBootstrapper.Bootstrap()在一个项目中只能执行一次，所以建议放到Application_Start中（ASP.NET Core中的Startup）
-AddDataSource是指添加数据源，数据源可以看做抽象数据库，一个数据源包含了一组同类型的物理数据库，即实际的数据库。一个数据源至少包含一个物理数据库，多个物理数据库需要开启主从复制或主主复制，通过ReadWriteType（写、读、写和读）参数来指定数据库的操作类型，通常将写库作为主库，读库作为从库。同一个数据源中的物理数据库类型相同，表结构也相同。
-配置好数据源后就可以通过AddAbsDb来添加抽象数据库，抽象数据库中需要添加抽象数据表。如上抽象表Base_UnitTest对应的物理表就是Base_UnitTest_0、Base_UnitTest_1与Base_UnitTest_2，并且这三张表都属于数据源BaseDb。分表配置当然需要分表规则（即通过一种规则找到具体数据在哪张表中）。
-上述代码中使用了最简单的**取模分片规则**，
-源码如下：
-![](https://s2.ax1x.com/2019/06/22/Z9MT6f.png)
-可以看到其使用方式及优缺点。
-另外还有**一致性HASH分片规则**
-![](https://s2.ax1x.com/2019/06/22/Z9QF74.png)
-**雪花Id的mod分片规则**
-![](https://s2.ax1x.com/2019/06/22/Z9Qe91.png)
-
-上述的分片规则各有优劣，都实现IShardingRule接口，实际上只需要实现FindTable方法即可实现自定义分片规则。
-实际使用中个人推荐使用**雪花Id的mod分片规**，这也是为什么前面数据库设计规范中默认使用雪花Id作为数据库主键的原因（PS，之前版本使用GUID作为主键被各种嫌弃，这次看你们怎么说）![](https://s2.ax1x.com/2019/06/22/Z9hrdK.jpg)
-
-- 使用方式
-配置完成，下面开始使用，使用方式**非常简单**，与平常使用基本一致
-首先获取分片仓储接口IShardingRepository
-```c#
-IShardingRepository _db = DbFactory.GetRepository().ToSharding();
-```
-然后即可进行数据操作：
-
-```c#
-Base_UnitTest _newData  = new Base_UnitTest
-{
-    Id = Guid.NewGuid().ToString(),
-    UserId = "Admin",
-    UserName = "超级管理员",
-    Age = 22
-};
-List<Base_UnitTest> _insertList = new List<Base_UnitTest>
-{
-    new Base_UnitTest
-    {
-        Id = Guid.NewGuid().ToString(),
-        UserId = "Admin1",
-        UserName = "超级管理员1",
-        Age = 22
-    },
-    new Base_UnitTest
-    {
-        Id = Guid.NewGuid().ToString(),
-        UserId = "Admin2",
-        UserName = "超级管理员2",
-        Age = 22
-    }
-};
-//添加单条数据
-_db.Insert(_newData);
-//添加多条数据
-_db.Insert(_insertList);
-//清空表
-_db.DeleteAll<Base_UnitTest>();
-//删除单条数据
-_db.Delete(_newData);
-//删除多条数据
-_db.Delete(_insertList);
-//删除指定数据
-_db.Delete<Base_UnitTest>(x => x.UserId == "Admin2");
-//更新单条数据
-_db.Update(_newData);
-//更新多条数据
-_db.Update(_insertList);
-//更新单条数据指定属性
-_db.UpdateAny(_newData, new List<string> { "UserName", "Age" });
-//更新多条数据指定属性
-_db.UpdateAny(_insertList, new List<string> { "UserName", "Age" });
-//更新指定条件数据
-_db.UpdateWhere<Base_UnitTest>(x => x.UserId == "Admin", x =>
-{
-    x.UserId = "Admin2";
-});
-//GetList获取表的所有数据
-var list=_db.GetList<Base_UnitTest>();
-//GetIQPagination获取分页后的数据
-var list=_db.GetIShardingQueryable<Base_UnitTest>().GetPagination(pagination);
-//Max
-var max=_db.GetIShardingQueryable<Base_UnitTest>().Max(x => x.Age);
-//Min
-var min=_db.GetIShardingQueryable<Base_UnitTest>().Min(x => x.Age);
-//Average
-var min=_db.GetIShardingQueryable<Base_UnitTest>().Average(x => x.Age);
-//Count
-var min=_db.GetIShardingQueryable<Base_UnitTest>().Count();
-//事务,使用方式与普通事务一致
-bool succcess = _db.RunTransaction(() =>
-{
-    _db.Insert(_newData);
-    var newData2 = _newData.DeepClone();
-    _db.Insert(newData2);
-}).Success;
-Assert.AreEqual(succcess, false);
-```
-上述操作中表面上是操作Base_UnitTest表，实际上却在按照一定规则使用Base_UnitTest_0~2三张表，使分片对业务**操作透明**，极大提高开发效率
-具体使用方式请参考单元测试源码：
-"\src\Coldairarrow.UnitTests\DataRepository\ShardingTest.cs"
 # 常见疑问
 
 ## 如何进行联表查询
@@ -481,27 +304,35 @@ var q = from a in db.GetIQueryable<Base_User>().AsExpandable()
 var where = LinqHelper.True<Base_UserTestDTO>();
 where = where.And(x => x.UserName == "Admin");
 
-//筛选并获取分页数据
-var list = q.Where(where).GetPagination(new Pagination()).ToList();
+//获取筛选数据
+var list = q.Where(where).ToList();
 ```
 
 源码可参考**Base_UserBusiness.GetDataList**
 
 ## 如何切换数据库类型
 
-在01.Coldairarrow.Util项目中的GlobalSwitch，将DatabaseType改为需要的即可，对应的数据库连接字符串当然也要改为对应数据库的
-![MYK1bR.png](https://s2.ax1x.com/2019/11/13/MYK1bR.png)
+修改05.Coldairarrow.Api/appsettings.json中的**DatabaseType**  
+修改相应的数据库连接字符串  
+安装相应的数据库Nuget包  
+**注意:若使用Oracle,只能使用2.x版本的包(EFCore.Sharding也要降级为2.x),因为EF Core3.x版本暂不支持Oracle,其余版本数据库使用最新版即可**
+
+![JK4tR1.png](https://s1.ax1x.com/2020/04/19/JK4tR1.png)
+![JK4rIH.png](https://s1.ax1x.com/2020/04/19/JK4rIH.png)
 
 ## 如何使用多个数据库
 
-在具体的Business类中重写父类BaseBusiness的构造函数即可，按照自己的需求重写对应的构造函数,同时需要确保数据库连接字符串已添加
+默认框架会自动注入IRepository作为数据库访问接口,在需要的时候注入即可,若系统需要操作多个数据库,那么需要定义额外的接口继承IRepository然后配置注入进去即可访问
+- 先定义新的接口IMyRepository
+![JKI3C9.png](https://s1.ax1x.com/2020/04/19/JKI3C9.png)
+- 然后配置数据库类型和连接字符串
+![JKINDK.png](https://s1.ax1x.com/2020/04/19/JKINDK.png)
 
-![MYMFzD.png](https://s2.ax1x.com/2019/11/13/MYMFzD.png)
+- 使用IMyRepository
+![JKIr8A.png](https://s1.ax1x.com/2020/04/19/JKIr8A.png)
 
-![MYMVLd.png](https://s2.ax1x.com/2019/11/13/MYMVLd.png)
+这样就可以在任何地方注入并使用IMyRepository,更多数据库同理配置即可
 
-若需要同时使用多个数据库，或者需要多线程操作数据库，需要使用
-![MYMsOJ.png](https://s2.ax1x.com/2019/11/13/MYMsOJ.png)
 # 结语
 
 欢迎使用本框架，若觉得不错，请比心
@@ -515,8 +346,6 @@ Github欢迎星星:<https://github.com/Coldairarrow>
 QQ群3:940069478  
 个人QQ:862520575（**欢迎技术支持及商务合作，提供.NET Core + Linux + Nginx+ jenkins + git整套持续集成快速开发平台**）    
 
-本人将会对这个快速开发框架不断完善与维护，希望能够帮助到各位
-
-若遇到任何问题或需要技术支持，请联系我。
-
-------学习永无止境，技术永无上限，代码就是艺术------
+<center> 本人将会对这个快速开发框架不断完善与维护，希望能够帮助到各位<center/>
+<center> 若遇到任何问题或需要技术支持，请联系我<center/>
+<center> ------学习永无止境，技术永无上限，代码就是艺术------<center/>
