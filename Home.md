@@ -23,6 +23,7 @@
   - [如何进行联表查询](#%e5%a6%82%e4%bd%95%e8%bf%9b%e8%a1%8c%e8%81%94%e8%a1%a8%e6%9f%a5%e8%af%a2)
   - [如何切换数据库类型](#%e5%a6%82%e4%bd%95%e5%88%87%e6%8d%a2%e6%95%b0%e6%8d%ae%e5%ba%93%e7%b1%bb%e5%9e%8b)
   - [如何使用多个数据库](#%e5%a6%82%e4%bd%95%e4%bd%bf%e7%94%a8%e5%a4%9a%e4%b8%aa%e6%95%b0%e6%8d%ae%e5%ba%93)
+  - [启动报500.3错误](#%e5%90%af%e5%8a%a8%e6%8a%a55003%e9%94%99%e8%af%af)
 - [结语](#%e7%bb%93%e8%af%ad)
 # 引言
 时间真快，转眼今年又要过去了。回想今年，依次开源发布了**Colder.Fx.Net.AdminLTE(254Star)**、**Colder.Fx.Core.AdminLTE(335Star)**、**DotNettySocket(82Star)**、**IdHelper(47Star)**，这些框架及组件都是本着以实际出发，实事求是的态度，力求提高开发效率（我自己都是第一个使用者），目前来看反响不错。但是随着前端和后端技术的不断变革，尤其是前端，目前大环境已经是前后端完全分离为主的开发模式，在这样的大环境和必然趋势之下，传统的MVC就显得有些落伍了。在这样的背景下，一款前后端分离的.NET开发框架就显得尤为必要，由此便定了框架的升级目标：**前后端分离**。  
@@ -331,7 +332,15 @@ var list = q.Where(where).ToList();
 - 使用IMyRepository
 ![JKIr8A.png](https://s1.ax1x.com/2020/04/19/JKIr8A.png)
 
-这样就可以在任何地方注入并使用IMyRepository,更多数据库同理配置即可
+这样就可以在任何地方注入并使用IMyRepository,更多数据库同理配置即可  
+
+## 启动报500.3错误
+解决方法：
+1：不要选择IIS启动，选择控制台启动
+![JUEVlq.png](https://s1.ax1x.com/2020/04/22/JUEVlq.png)
+
+2:IIS托管模型改为进程外
+![JUENnK.png](https://s1.ax1x.com/2020/04/22/JUENnK.png)
 
 # 结语
 
