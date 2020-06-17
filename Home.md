@@ -353,8 +353,18 @@ Github欢迎星星:<https://github.com/Coldairarrow>
 博客园欢迎点赞：<https://www.cnblogs.com/coldairarrow/>
 
 QQ群3:940069478  
-个人QQ:862520575（**欢迎技术支持及商务合作，提供.NET Core + Linux + Nginx+ jenkins + git整套持续集成快速开发平台**）    
+个人QQ:862520575（**需要技术支持服务请联系我**）    
 
+技术支持服务包括但不限于以下内容：
+
+- 全套框架系列问题解答（包括所有版本以及EFCore.Sharding等组件）
+- ELK分布式日志系统搭建，快速监控系统，排查问题
+- 技术相关问题咨询
+- .NET Core + Linux + Nginx+ jenkins + git整套持续集成快速开发平台
+- 性能调优，代码Review
+- 数据库读写分离分库分表详细落地方案实施（支持PostgreSQL读写分离集群、MySQL读写分离集群）
+  
+  
 <center> 本人将会对这个快速开发框架不断完善与维护，希望能够帮助到各位<center/>
 <center> 若遇到任何问题或需要技术支持，请联系我<center/>
 <center> ------学习永无止境，技术永无上限，代码就是艺术------<center/>
