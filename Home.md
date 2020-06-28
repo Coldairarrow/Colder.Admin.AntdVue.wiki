@@ -268,7 +268,7 @@ SDK：安装.NET Core SKD 3.0 及以上
 
 ## 事务使用
 
-系统采用AOP管理事务，使用十分简单，只需要在需要事务包裹的方法中添加**Transactional**特性,无需任何其他处理，系统会自动捕捉异常并回滚，而且支持多库事务(即使用多个不同的IRepository也会在同一个事务中处理)
+系统采用AOP管理事务，使用十分简单，只需要在需要事务包裹的方法中添加**Transactional**特性,无需任何其他处理，系统会自动捕捉异常并回滚，而且支持多库事务(即使用多个不同的IDbAccessor也会在同一个事务中处理)
 ![JKWm26.png](https://s1.ax1x.com/2020/04/19/JKWm26.png)
 
 ## 读写分离分库分表
@@ -323,14 +323,16 @@ var list = q.Where(where).ToList();
 
 ## 如何使用多个数据库
 
-默认框架会自动注入IRepository作为数据库访问接口,在需要的时候注入即可,若系统需要操作多个数据库,那么需要定义额外的接口继承IRepository然后配置注入进去即可访问
+默认框架会自动注入IDbAccessor作为数据库访问接口,在需要的时候注入即可,若系统需要操作多个数据库,那么需要定义额外的接口继承IDbAccessor然后配置注入进去即可访问
+
 - 先定义新的接口IMyRepository
-![JKI3C9.png](https://s1.ax1x.com/2020/04/19/JKI3C9.png)
+![](http://coldairarrow.gitee.io/cdn/Colder.Admin.AntdVue.Wiki/f1aac72f-e0c5-4f98-b046-edd794175d83.png)
+
 - 然后配置数据库类型和连接字符串
-![JKINDK.png](https://s1.ax1x.com/2020/04/19/JKINDK.png)
+![](http://coldairarrow.gitee.io/cdn/Colder.Admin.AntdVue.Wiki/f0df4f57-a6fa-4a35-9015-648d65261ed9.png)
 
 - 使用IMyRepository
-![JKIr8A.png](https://s1.ax1x.com/2020/04/19/JKIr8A.png)
+![](http://coldairarrow.gitee.io/cdn/Colder.Admin.AntdVue.Wiki/19ebcded-158f-4bbc-ab36-f7af765c6af9.png)
 
 这样就可以在任何地方注入并使用IMyRepository,更多数据库同理配置即可  
 
