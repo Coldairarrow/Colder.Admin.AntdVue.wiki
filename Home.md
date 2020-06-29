@@ -325,7 +325,7 @@ var list = q.Where(where).ToList();
 
 默认框架会自动注入IDbAccessor作为数据库访问接口,在需要的时候注入即可,若系统需要操作多个数据库,那么需要定义额外的接口继承IDbAccessor然后配置注入进去即可访问
 
-- 先定义新的接口IMyRepository
+- 先定义新的接口IMyDbAccessor
 ![](https://coldairarrow.gitee.io/cdn/Colder.Admin.AntdVue.Wiki/f1aac72f-e0c5-4f98-b046-edd794175d83.png)
 
 - 然后配置数据库类型和连接字符串
