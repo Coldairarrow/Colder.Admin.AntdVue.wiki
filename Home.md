@@ -331,10 +331,10 @@ var list = q.Where(where).ToList();
 - 然后配置数据库类型和连接字符串
 ![](https://coldairarrow.gitee.io/cdn/Colder.Admin.AntdVue.Wiki/f0df4f57-a6fa-4a35-9015-648d65261ed9.png)
 
-- 使用IMyRepository
+- 使用IMyDbAccessor
 ![](https://coldairarrow.gitee.io/cdn/Colder.Admin.AntdVue.Wiki/19ebcded-158f-4bbc-ab36-f7af765c6af9.png)
 
-这样就可以在任何地方注入并使用IMyRepository,更多数据库同理配置即可  
+这样就可以在任何地方注入并使用IMyDbAccessor,更多数据库同理配置即可  
 
 ## 启动报500.3错误
 解决方法：
