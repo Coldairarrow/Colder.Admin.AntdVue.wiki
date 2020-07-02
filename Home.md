@@ -320,16 +320,16 @@ var list = q.Where(where).ToList();
 
 默认框架会自动注入IDbAccessor作为数据库访问接口,在需要的时候注入即可,若系统需要操作多个数据库,那么需要定义额外的接口继承IDbAccessor然后配置注入进去即可访问
 
-- 先定义新的接口IMyRepository
+- 先定义新的接口IMyDbAccessor
 ![](https://coldairarrow.gitee.io/cdn/Colder.Admin.AntdVue.Wiki/f1aac72f-e0c5-4f98-b046-edd794175d83.png)
 
 - 然后配置数据库类型和连接字符串
 ![](https://coldairarrow.gitee.io/cdn/Colder.Admin.AntdVue.Wiki/f0df4f57-a6fa-4a35-9015-648d65261ed9.png)
 
-- 使用IMyRepository
+- 使用IMyDbAccessor
 ![](https://coldairarrow.gitee.io/cdn/Colder.Admin.AntdVue.Wiki/19ebcded-158f-4bbc-ab36-f7af765c6af9.png)
 
-这样就可以在任何地方注入并使用IMyRepository,更多数据库同理配置即可  
+这样就可以在任何地方注入并使用IMyDbAccessor,更多数据库同理配置即可  
 
 ## 启动报500.3错误
 解决方法：
