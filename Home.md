@@ -108,7 +108,7 @@
 后端开发工具：Visual Studio 2019+  
 前端开发工具：Visual Studio Code,安装**nodejs**,**yarn**  
 SDK：安装.NET Core SKD 3.0 及以上  
-数据库：SQLServer2008 R2及以上  
+数据库：SQLServer2012及以上  
 
 ## 基础数据库构建：
 - 数据库创建
