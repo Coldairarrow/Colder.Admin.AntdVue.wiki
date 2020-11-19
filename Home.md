@@ -38,7 +38,7 @@
 **文档(GitHub)：**<https://github.com/Coldairarrow/Colder.Admin.AntdVue/wiki>  
 **代码(码云镜像)：**<https://gitee.com/Coldairarrow/Colder.Admin.AntdVue>  
 **文档(码云镜像)：**<https://gitee.com/Coldairarrow/Colder.Admin.AntdVue/wikis>  
-**在线预览地址**：<http://coldairarrow.gitee.io/coler.antdvue.preview>  
+**在线预览地址**：<http://coldairarrow.gitee.io/colder.amin.antdvue.preview.web/>  
 由于服务器是阿里云的86服务器，带宽1M小水管，因此将前端部署到码云上了，在此多谢**码云**，后端部署在阿里云86服务器CentOS7上。整个技术栈使用**.NET Core + PostggreSQL+ Ant Design Vue + CentOS7+Nginx+Dokcer+jenkins**，囊括了从快速开发到自动化部署一条龙，开源免费并具有高性能、高移植性、高拓展性（**小公司创业选型+个人接单利器**）
 
 # 简介
